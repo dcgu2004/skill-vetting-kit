@@ -19,6 +19,23 @@ Date: ______________________
       skills directory yet.
 - [ ] No install script, setup script, or hook has been run.
 
+## Phase 0b — Pack for review (Repomix, for remote or large skills)
+
+Skip this phase for small local skills. Use it when the skill arrives as
+a repo link or is too large to hand to a reviewing agent file by file.
+
+- [ ] Packed with Repomix: `npx repomix --remote <owner/repo>` for a
+      repo link, or `npx repomix` in the unpacked directory. Output file:
+      ______________________
+- [ ] Secret scan left ON — no `--no-security-check`. Flagged files
+      (excluded from the pack): ______________________ — read separately.
+- [ ] Token counts recorded: total ____ tokens. Top files by tokens:
+      ______________________. Within the reviewing agent's budget.
+- [ ] If over budget: narrowed with `--include` (excluded files reviewed
+      separately) or used `--compress`.
+- [ ] Obfuscation check (Phase 5) will be done on the original files,
+      not the compressed pack.
+
 ## Phase 1 — Inventory
 
 - [ ] Listed all files by type: code (`.py`, `.sh`, `.js`, `.mjs`,

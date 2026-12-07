@@ -31,6 +31,33 @@ either — it is a triage signal.
   script, or hook yet. Do not copy anything into the live skills directory
   yet.
 
+### 1b. Pack for review (Repomix — for large or remote skills)
+
+When the skill is large or arrives as a repo link, pack it into one file
+before reviewing. One file is cheaper to hand to a reviewing agent than a
+directory walk, and the pack step itself adds three checks:
+
+- **Pack it:** `npx repomix --remote <owner/repo>` for a repo link, or
+  `npx repomix` inside the unpacked directory. Output is a single XML
+  file by default. No install needed — `npx` fetches it on demand.
+- **Leave the secret scan on.** Repomix runs a secret scan (secretlint)
+  by default and leaves credential-matching files out of the pack. Never
+  use `--no-security-check` on a pack you will share or send to another
+  agent. If the scan flags files, read those files separately — a skill
+  that ships credentials is itself a finding.
+- **Read the token counts before feeding the pack to an agent.** Repomix
+  prints per-file and total token counts. If the total exceeds the
+  reviewing agent's budget, narrow the pack with `--include` (review the
+  excluded files separately) or compress it (next point).
+- **Compress only when over budget.** `--compress` uses tree-sitter to
+  strip code to its key elements while preserving structure. It saves
+  tokens, but compression can hide obfuscated payloads — so the
+  obfuscation check (step 6) is always done on the original files, never
+  on the compressed pack.
+
+The pack does not replace steps 2–6. It is the input to them: review the
+pack, and read the original files wherever the pack looks thin.
+
 ### 2. Inventory (5 minutes)
 
 - List all files by type: code (`.py`, `.sh`, `.js`, `.mjs`, executables)

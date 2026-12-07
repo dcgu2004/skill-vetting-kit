@@ -42,7 +42,10 @@ or no score at all — into a defensible install / don't-install decision.
    hooks; a tarball is just files until you unpack and read them.
 2. **Work through `checklist.md`.** Inventory the files, read every
    executable script in full, grep the docs for embedded instructions,
-   inventory the external URLs, check for obfuscation.
+   inventory the external URLs, check for obfuscation. For a large skill,
+   or one that arrives as a repo link, pack it first with Repomix — see
+   `SKILL.md` §1b (secret scan on, token counts, compress if over
+   budget).
 3. **Install only the parts you need.** Trim promo material and
    pre-distilled examples; they add attack surface and nothing else.
 4. **Write the report.** Record what you checked, what you found, and the
@@ -83,6 +86,13 @@ not a verdict: it flags conservatively, and only the manual checklist can
 clear a skill. The false-positive patterns it produces most often are
 documented in `docs/legitimate-patterns.md`.
 
+[Repomix](https://github.com/yamadashy/repomix) (MIT) packs a repo into a
+single AI-friendly file, with per-file token counts and a built-in secret
+scan. Use it to pack a large or remote skill for review:
+`npx repomix --remote <owner/repo>`. Keep the secret scan on, and do the
+obfuscation check on the original files, not a compressed pack — see
+`SKILL.md` §1b.
+
 ---
 
 ## 中文
@@ -107,7 +117,9 @@ documented in `docs/legitimate-patterns.md`.
    不要 `git clone`：clone 可能通过仓库 hooks 执行代码，tarball 解压前只
    是文件。
 2. **按 `checklist.md` 走一遍。** 清点文件、全文读完每个可执行脚本、
-   grep 文档里的嵌入式指令、清点外部 URL、查混淆内容。
+   grep 文档里的嵌入式指令、清点外部 URL、查混淆内容。skill 很大、或是
+   以 repo 链接形式来的，先用 Repomix 打包——见 `SKILL.md` §1b（密钥
+   扫描开着、看 token 数、超了再压缩）。
 3. **只装需要的部分。** 宣传材料和预制示例都去掉，只留功能。
 4. **写一份报告。** 查了什么、发现了什么、结论是什么——即使结论是
    "干净"也要留记录。格式见 `docs/example-report.md`。
@@ -126,6 +138,11 @@ documented in `docs/legitimate-patterns.md`.
 
 上文提到的扫描器可以当自动化初筛，静态模式（`--no-llm`）跑一遍。分数只作分流信号、不作结论：
 它打分偏保守，真正能放行的只有手工清单。
+
+[Repomix](https://github.com/yamadashy/repomix)（MIT）能把一个 repo 打成单个 AI 友好的文件，
+带逐文件 token 数和内置密钥扫描。skill 很大、或是 repo 链接来的，先用它打包再审：
+`npx repomix --remote <owner/repo>`。密钥扫描保持开启，混淆检查做在原始文件上、不要做在
+压缩过的包上——见 `SKILL.md` §1b。
 
 ## License
 
